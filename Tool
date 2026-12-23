@@ -1,4 +1,4 @@
-* Phần mềm quản lý phòng máy
+* Phần mềm quản lý phòng máy v1.5
 - Không cần cài đặt
 - Chạy trên mọi loại Windows: 7, 10, 11
 - Tính năng cơ bản, nhẹ, <100KB
