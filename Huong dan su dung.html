@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng Dẫn Sử Dụng — Quản lý phòng máy v1.5</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --sidebar: #181818;
+      --surface: #252526;
+      --surface-2: #1e1e1e;
+      --input: #141414;
+      --border: #2e2e34;
+      --text: #e4e4e7;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --blue: #38bdf8;
+      --green: #4ade80;
+      --green-bg: #14532d;
+      --red: #f87171;
+      --red-bg: #7f1d1d;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', 'Segoe UI Emoji', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      width: 280px;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #232328; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-weight: 700; font-size: 17px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: 0.3px; }
+    .brand-sub { font-size: 12px; color: #ffffff; }
+
+    .toc-group { margin-bottom: 14px; }
+    .toc-label {
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--muted); font-weight: 600; margin-bottom: 6px; padding-left: 8px;
+    }
+    .toc a {
+      display: block; padding: 6px 10px; border-radius: 7px; font-size: 13px;
+      color: var(--text); text-decoration: none; margin-bottom: 2px;
+      border: 1px solid transparent; transition: all 0.15s;
+    }
+    .toc a:hover {
+      background: #2a2d2e; border-color: var(--blue); text-decoration: none;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 32px 42px 72px;
+      max-width: 1060px;
+      min-width: 0;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1b2232 0%, #18181b 70%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 28px;
+    }
+    .hero h1 { font-size: 26px; color: var(--gold); margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 14.5px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 999px; font-size: 12.5px; color: var(--text);
+    }
+    .pill.blue { border-color: rgba(56,189,248,0.45); color: var(--blue); }
+    .pill.green { border-color: rgba(74,222,128,0.45); color: var(--green); }
+
+    section {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 19px; color: var(--blue); margin-bottom: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    h3 { font-size: 15px; color: #f8fafc; margin: 16px 0 8px; }
+    p { margin-bottom: 10px; font-size: 14px; color: #d4d4d8; }
+    ul, ol { padding-left: 22px; margin-bottom: 12px; font-size: 14px; color: #d4d4d8; }
+    li { margin-bottom: 6px; }
+    code {
+      background: #141416; border: 1px solid var(--border); border-radius: 5px;
+      padding: 1px 6px; font-family: Consolas, monospace; font-size: 12.5px; color: var(--gold);
+    }
+
+    .callout {
+      border-radius: 10px; padding: 12px 16px; margin: 14px 0; font-size: 13.5px;
+      border-left: 4px solid var(--blue); background: rgba(56,189,248,0.08);
+    }
+    .callout.warn { border-left-color: var(--amber); background: rgba(251,191,36,0.08); }
+    .callout.ok { border-left-color: var(--green); background: rgba(74,222,128,0.08); }
+
+    /* Visual Mockup Containers */
+    .mockup {
+      background: #0d0f14;
+      border: 1px solid #303440;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    .mockup-caption {
+      font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; font-style: italic;
+    }
+
+    /* Mockup UI elements */
+    .ui-window {
+      background: #121212; border: 1px solid #33353b; border-radius: 10px; overflow: hidden;
+      min-width: 680px;
+    }
+    .ui-titlebar {
+      background: #181818; padding: 7px 12px; font-size: 12px; color: #cbd5e1;
+      border-bottom: 1px solid #2a2a30; display: flex; justify-content: space-between;
+    }
+    .ui-body { display: flex; padding: 10px; gap: 10px; }
+    .ui-side {
+      width: 195px; background: #181818; border: 1px solid #2c2c32; border-radius: 8px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+    }
+    .ui-grp {
+      background: #1e1e1e; border: 1px solid #2c2c32; border-radius: 8px; padding: 6px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .ui-grp-t { font-size: 9.5px; color: var(--muted); font-weight: 600; }
+    .ui-btn {
+      background: #2a2d2e; border: 1px solid #3a3d42; border-radius: 6px;
+      padding: 4px 8px; font-size: 11px; color: var(--text); text-align: left;
+    }
+    .ui-btn.glow { border-color: var(--blue); background: #172536; }
+    .ui-right { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .ui-topbar {
+      background: #181818; border: 1px solid #2c2c32; border-radius: 10px; padding: 8px;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .ui-chip {
+      background: #252526; border: 1px solid #34343a; border-radius: 7px;
+      padding: 3px 8px; font-size: 11px; color: var(--text);
+    }
+    .ui-chip.combo {
+      background: #172536; border-color: var(--blue); color: #fff;
+    }
+    .ui-grid {
+      background: #1e1e1e; border: 1px solid #2c2c32; border-radius: 10px; padding: 10px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .ui-card {
+      background: #252526; border: 1px solid #34343a; border-radius: 8px; overflow: hidden;
+    }
+    .ui-card-h {
+      background: #1e1e1e; padding: 5px 8px; font-size: 11px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ui-badge-ok { background: var(--green-bg); color: var(--green); padding: 1px 6px; border-radius: 5px; font-size: 9.5px; }
+    .ui-badge-lk { background: var(--red-bg); color: var(--red); padding: 1px 6px; border-radius: 5px; font-size: 9.5px; }
+    .ui-screen {
+      height: 68px; background: #090b10; display: flex; align-items: center; justify-content: center;
+      font-size: 10.5px; color: #64748b;
+    }
+    .ui-card-f {
+      padding: 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    }
+    .ui-mbtn {
+      background: #2a2d2e; border: 1px solid #3a3d42; border-radius: 4px;
+      text-align: center; font-size: 9.5px; padding: 2px 0; color: var(--text);
+    }
+
+    /* Two-column UI mockup (Room Config) */
+    .cfg-split { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; min-width: 660px; }
+    .cfg-box {
+      background: #252526; border: 1px solid #34343a; border-radius: 10px; padding: 14px;
+    }
+    .cfg-item {
+      background: #141414; border: 1px solid #2e2e34; border-radius: 6px;
+      padding: 7px 10px; font-size: 12px; margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cfg-item.act { border-color: var(--blue); color: var(--green); }
+    .cfg-field {
+      background: #141414; border: 1px solid #34343a; border-radius: 5px;
+      padding: 6px 10px; font-size: 12px; color: var(--text); margin-bottom: 8px;
+    }
+
+    /* Countdown Pill Mockup */
+    .timer-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #18181c; border: 1.5px solid var(--blue); border-radius: 14px;
+      padding: 7px 14px;
+    }
+    .timer-pill.warn { border-color: var(--red); }
+    .timer-pill.pause { border-color: var(--amber); }
+    .timer-num { font-size: 20px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+    .timer-pill.warn .timer-num { color: #fca5a5; }
+    .timer-pill.pause .timer-num { color: #fde68a; }
+
+    /* Student Window Mockup */
+    .stu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .stu-win {
+      background: #18181b; border: 1px solid var(--blue); border-radius: 10px; padding: 12px;
+    }
+    .stu-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .stu-btns { display: flex; gap: 6px; margin-top: 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+    th { background: #18181b; color: var(--blue); font-weight: 600; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px;
+      padding-top: 18px; border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .toc { width: 100%; height: auto; position: relative; }
+      .main { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="toc">
+  <div class="brand">
+    <div class="brand-icon">MH</div>
+    <div>
+      <div class="brand-title">QUẢN LÝ PHÒNG MÁY</div>
+      <div class="brand-sub">Phiên bản v1.5 • Minh Hải</div>
+    </div>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-label">Tổng quan &amp; Thiết lập</div>
+    <a href="#sec-intro">1. Giới thiệu &amp; Công nghệ</a>
+    <a href="#sec-rooms">2. Quản lý nhiều phòng &amp; File .bmh</a>
+    <a href="#sec-student">3. Cài đặt trên Máy Học sinh</a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-label">Giảng dạy &amp; Điều khiển</div>
+    <a href="#sec-grid">4. Quan sát lưới &amp; Chuyển phòng</a>
+    <a href="#sec-liveview">5. Live View, Khóa &amp; Điều khiển</a>
+    <a href="#sec-broadcast">6. Trình chiếu thay máy chiếu</a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-label">Bài tập, Kiểm tra &amp; Bảo mật</div>
+    <a href="#sec-files">7. Tin nhắn, Gửi/Thu bài &amp; Thống kê</a>
+    <a href="#sec-timer">8. Bấm giờ kiểm tra &amp; Đếm ngược</a>
+    <a href="#sec-web">9. Chặn trang web trên máy HS</a>
+    <a href="#sec-av">10. Lưu ý Antivirus &amp; Khắc phục</a>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="hero">
+    <h1>📘 HƯỚNG DẪN SỬ DỤNG — QUẢN LÝ PHÒNG MÁY v1.5</h1>
+    <p>Phần mềm quản lý phòng máy tin học qua mạng LAN / Wi-Fi nội bộ (hoạt động hoàn toàn không cần Internet). Chạy trực tiếp 1 tệp <code>.exe</code> duy nhất, không cần cài đặt phức tạp.</p>
+    <div class="badge-row">
+      <span class="pill blue">Phiên bản: v1.5</span>
+      <span class="pill">Tác giả: Bùi Minh Hải</span>
+      <span class="pill green">Ngôn ngữ: C# (.NET Framework 4.x WinForms)</span>
+      <span class="pill">Mạng LAN nội bộ (TCP 45679 / UDP 45678)</span>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <section id="sec-intro">
+    <h2>1. Giới thiệu chung &amp; Thành phần phần mềm</h2>
+    <p>Bộ phần mềm gồm 2 tệp thực thi độc lập trong thư mục <code>dist\</code>:</p>
+    <ul>
+      <li><code>QuanLyPhongMay_GiaoVien.exe</code>: Chạy trên máy tính của Giáo viên (máy chủ điều hành).</li>
+      <li><code>QuanLyPhongMay_HocSinh.exe</code>: Chạy trên các máy tính của Học sinh (tự ẩn gọn vào khay hệ thống khi khởi động).</li>
+      <li><code>BuiMinhHai.cer</code>: Chứng chỉ ký số xác thực tác giả phần mềm.</li>
+    </ul>
+    <div class="callout ok">
+      <b>💡 Điểm mạnh của v1.5:</b> Giáo viên tạo tệp cấu hình <code>.bmh</code> cho từng phòng máy. Chỉ những máy học sinh được nạp đúng tệp <code>.bmh</code> mới kết nối được vào phòng của giáo viên — tránh tình trạng máy lạ tự lạc vào phòng và bảo mật mật khẩu tắt phần mềm.
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="sec-rooms">
+    <h2>2. Bước 1: Tạo danh sách nhiều Phòng &amp; Xuất file cấu hình (.bmh)</h2>
+    <p>Nếu trường có nhiều phòng hoặc phòng lớn (ví dụ 100 máy), bạn nên chia thành nhiều phòng nhỏ (khoảng 25–30 máy/phòng) để quan sát mượt mà và ổn định nhất.</p>
+    <ol>
+      <li>Mở <code>QuanLyPhongMay_GiaoVien.exe</code>, chọn mục <b>🏫 Quản lý &amp; Cấu hình phòng</b> ở menu bên trái.</li>
+      <li>Ở cột trái <b>📚 Danh sách các phòng máy</b>, bấm <b>➕ Thêm phòng</b> để tạo các phòng (ví dụ: <code>Phong1_May01_25</code>, <code>Phong2_May26_50</code>...).</li>
+      <li>Ở cột phải, nhập <b>Tên trường</b>, <b>Tên giáo viên</b>, <b>Tên phòng</b> và <b>Mật khẩu tắt &amp; cài đặt trên máy học sinh</b> (mặc định ban đầu là <code>Thvinham@123</code>).</li>
+      <li>Bấm <b>📤 Lưu &amp; Xuất file (.bmh)</b> để lưu thành từng file riêng (VD: <code>Phong1.bmh</code>, <code>Phong2.bmh</code>) và chép sang cụm máy học sinh tương ứng.</li>
+    </ol>
+
+    <div class="mockup">
+      <div class="cfg-split">
+        <div class="cfg-box">
+          <div style="font-size:13px; font-weight:600; margin-bottom:10px;">📚 Danh sách các phòng máy</div>
+          <div class="cfg-item act"><span>🟢 Phong1_May01_25</span><span>Đang kết nối</span></div>
+          <div class="cfg-item"><span>🏷️ Phong2_May26_50</span><span style="color:var(--muted)">Chờ</span></div>
+          <div class="cfg-item"><span>🏷️ Phong3_May51_75</span><span style="color:var(--muted)">Chờ</span></div>
+          <div class="cfg-item"><span>🏷️ Phong4_May76_100</span><span style="color:var(--muted)">Chờ</span></div>
+          <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;">
+            <span class="ui-btn glow">🔄 Kết nối phòng này</span>
+            <span class="ui-btn">➕ Thêm phòng</span>
+            <span class="ui-btn">📥 Nạp .bmh vào DS</span>
+          </div>
+        </div>
+        <div class="cfg-box">
+          <div style="font-size:13px; font-weight:600; margin-bottom:10px;">⚙️ Cấu hình Phòng đang chọn &amp; Xuất file (.bmh)</div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">🏫 Tên trường:</div>
+          <div class="cfg-field">Tiểu học Vĩnh Am</div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">🏷️ Tên phòng đang chọn:</div>
+          <div class="cfg-field">Phong1_May01_25</div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">🔐 Mật khẩu máy học sinh:</div>
+          <div class="cfg-field">••••••••••</div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <span class="ui-btn">💾 Lưu phòng này</span>
+            <span class="ui-btn glow">📤 Lưu &amp; Xuất file (.bmh)</span>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-caption">Hình 1: Giao diện Quản lý nhiều phòng máy &amp; Xuất file cấu hình .bmh</div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="sec-student">
+    <h2>3. Bước 2: Cài đặt &amp; Nạp cấu hình trên Máy Học sinh</h2>
+    <ol>
+      <li>Copy <code>QuanLyPhongMay_HocSinh.exe</code> và file <code>.bmh</code> của phòng tương ứng vào máy học sinh, sau đó chạy phần mềm học sinh.</li>
+      <li>Khi khởi động, phần mềm học sinh <b>tự động thu gọn xuống khay hệ thống</b> (góc dưới bên phải cạnh đồng hồ Windows) để không che màn hình học tập. Nhấp chuột vào biểu tượng ở khay hệ thống để mở cửa sổ.</li>
+      <li>Bấm nút <b>⚙️ (Cài đặt)</b> ở góc trên bên phải cửa sổ học sinh, nhập mật khẩu giáo viên (mặc định lần đầu: <code>Thvinham@123</code>).</li>
+      <li>Trong hộp thoại Cài đặt:
+        <ul>
+          <li>Bấm <b>Chọn file cấu hình (.bmh)</b> và trỏ tới file <code>.bmh</code> đã copy.</li>
+          <li>Đặt <b>Tên máy</b> (VD: <code>May 01</code>, <code>May 02</code>...) và tích <b>Tự động khởi động cùng Windows</b>.</li>
+          <li>Bấm <b>Lưu cài đặt</b>. Máy học sinh sẽ tự động tìm và kết nối vào máy Giáo viên trong mạng LAN.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="mockup">
+      <div class="stu-grid">
+        <div class="stu-win">
+          <div class="stu-row">
+            <span style="font-size:13px; font-weight:600; color:var(--gold);">🛡️ Quản lý phòng máy — Học sinh</span>
+            <div style="display:flex; gap:6px;">
+              <span class="ui-btn">⚙️</span>
+              <span class="ui-btn">➖</span>
+              <span class="ui-btn">🚪</span>
+            </div>
+          </div>
+          <div style="font-size:11.5px; color:var(--green); margin-bottom:6px;">🟢 Đã kết nối máy Giáo viên • Máy 01</div>
+          <div style="background:#111318; border:1px solid #2c2f36; border-radius:6px; padding:8px; font-size:11.5px; color:var(--muted);">
+            📄 Bài tập nhận từ Giáo viên:<br/>
+            • 10:15 — De_Thuc_Hanh_Tuan12.docx
+          </div>
+          <div class="stu-btns">
+            <span class="ui-btn glow">📤 Nộp bài</span>
+            <span class="ui-btn">📁 Mở bài tập</span>
+          </div>
+        </div>
+
+        <div class="stu-win" style="border-color:#34343a;">
+          <div style="font-size:13px; font-weight:600; margin-bottom:8px;">⚙️ Cài đặt máy Học sinh (Bảo vệ mật khẩu)</div>
+          <div class="cfg-field">Tên máy: May 01</div>
+          <div class="cfg-field">File cấu hình: Phong1_May01_25.bmh ✔</div>
+          <div style="font-size:12px; color:#cbd5e1; margin:6px 0;">☑️ Tự động khởi động cùng Windows</div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <span class="ui-btn glow">💾 Lưu cài đặt</span>
+            <span class="ui-btn">Hủy</span>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-caption">Hình 2: Cửa sổ Học sinh gọn góc dưới phải &amp; Hộp thoại Cài đặt có mật khẩu</div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="sec-grid">
+    <h2>4. Bước 3: Quan sát lưới màn hình &amp; Chuyển phòng nhanh</h2>
+    <p>Trên giao diện chính của Giáo viên:</p>
+    <ul>
+      <li><b>Chuyển phòng nhanh:</b> Ngay trên thanh trạng thái phía trên, bấm vào ô <code>🏷️ Phòng: [Phong1_May01_25 ▾]</code> và chọn phòng khác. Phần mềm sẽ tự ngắt kết nối cụm máy cũ và tự động kết nối lại với cụm máy thuộc phòng mới.</li>
+      <li><b>Sắp xếp vị trí máy:</b> Mặc định sắp xếp theo thứ tự tự nhiên (<code>May 1, May 2... May 10</code>). Khi tích <b>Tự sắp xếp (kéo thả)</b>, bạn có thể kéo thẻ máy này thả vào thẻ máy kia để đổi chỗ đúng theo sơ đồ bàn ghế thực tế.</li>
+      <li><b>Thao tác nhanh trên từng thẻ máy:</b> Tích ô vuông góc trái để chọn nhiều máy; hoặc bấm trực tiếp 3 nút dưới thẻ: <code>💬 Nhắn tin</code>, <code>🔒 Khóa</code>, <code>📤 Gửi file</code>.</li>
+    </ul>
+
+    <div class="mockup">
+      <div class="ui-window">
+        <div class="ui-titlebar">
+          <span>Quản lý phòng máy v1.5</span>
+          <span>— □ ✕</span>
+        </div>
+        <div class="ui-body">
+          <div class="ui-side">
+            <div style="display:flex; align-items:center; gap:8px; padding-bottom:4px;">
+              <div class="brand-icon" style="width:28px; height:28px; font-size:12px;">MH</div>
+              <div>
+                <div style="font-size:11px; font-weight:700; color:var(--gold);">QUẢN LÝ PHÒNG MÁY</div>
+                <div style="font-size:9.5px; color:#fff; text-align:center;">Tác giả: Minh Hải</div>
+              </div>
+            </div>
+            <div class="ui-grp">
+              <div class="ui-grp-t">QUẢN LÝ PHÒNG MÁY</div>
+              <div class="ui-btn glow">🖥️ Màn hình phòng máy</div>
+              <div class="ui-btn">🏫 Quản lý &amp; Cấu hình phòng</div>
+              <div class="ui-btn">🌐 Chặn trang web</div>
+              <div class="ui-btn">📊 Thống kê nộp bài</div>
+              <div class="ui-btn">📋 Nhật ký phòng máy</div>
+            </div>
+            <div class="ui-grp">
+              <div class="ui-grp-t">ĐIỀU KHIỂN &amp; TRÌNH CHIẾU</div>
+              <div class="ui-btn">☑️ Chọn tất cả</div>
+              <div class="ui-btn">🔒 Khóa chuột &amp; phím</div>
+              <div class="ui-btn">🔓 Mở khóa tất cả</div>
+              <div class="ui-btn">📺 Chiếu màn hình GV</div>
+              <div class="ui-btn">📡 Chiếu máy đang chọn</div>
+              <div class="ui-btn">⏱️ Bấm giờ kiểm tra</div>
+            </div>
+          </div>
+
+          <div class="ui-right">
+            <div class="ui-topbar">
+              <span class="ui-chip">🏫 Trường: Tiểu học Vĩnh Am</span>
+              <span class="ui-chip">👨‍🏫 Thầy Minh Hải</span>
+              <span class="ui-chip combo">🏷️ Phòng: Phong1_May01_25 ▾</span>
+              <span class="ui-chip" style="color:var(--green);">🟢 Trực tuyến: 3 máy</span>
+              <span class="ui-chip">☑️ Đã chọn: 1</span>
+            </div>
+            <div class="ui-grid">
+              <div class="ui-card">
+                <div class="ui-card-h"><span>☑️ Máy 01</span><span class="ui-badge-ok">Hoạt động</span></div>
+                <div class="ui-screen">Màn hình Máy 01</div>
+                <div class="ui-card-f"><div class="ui-mbtn">💬 Nhắn</div><div class="ui-mbtn">🔒 Khóa</div><div class="ui-mbtn">📤 Gửi</div></div>
+              </div>
+              <div class="ui-card">
+                <div class="ui-card-h"><span>☐ Máy 02</span><span class="ui-badge-lk">Đang khóa</span></div>
+                <div class="ui-screen">Màn hình Máy 02</div>
+                <div class="ui-card-f"><div class="ui-mbtn">💬 Nhắn</div><div class="ui-mbtn">🔓 Mở</div><div class="ui-mbtn">📤 Gửi</div></div>
+              </div>
+              <div class="ui-card">
+                <div class="ui-card-h"><span>☐ Máy 03</span><span class="ui-badge-ok">Hoạt động</span></div>
+                <div class="ui-screen">Màn hình Máy 03</div>
+                <div class="ui-card-f"><div class="ui-mbtn">💬 Nhắn</div><div class="ui-mbtn">🔒 Khóa</div><div class="ui-mbtn">📤 Gửi</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-caption">Hình 3: Giao diện chính Giáo viên — Dark Mode, thanh chuyển phòng nhanh &amp; lưới màn hình</div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="sec-liveview">
+    <h2>5. Bước 4: Phóng to Live View, Khóa máy &amp; Điều khiển từ xa</h2>
+    <p>Nhấp đúp chuột vào khung màn hình của bất kỳ máy học sinh nào để mở cửa sổ <b>Live View phóng to (chất lượng HD)</b>:</p>
+    <ul>
+      <li><b>🔒 Khóa máy / 🔓 Mở khóa:</b> Học sinh vẫn nhìn được màn hình nhưng chuột và bàn phím của học sinh bị khóa cứng (không thể nghịch máy).</li>
+      <li><b>🖱️ Điều khiển: Bật / Tắt:</b> Khi bật, giáo viên có thể di chuột, click trái/phải, cuộn chuột và gõ bàn phím trực tiếp lên máy học sinh (hoạt động ngay cả khi máy học sinh đang khóa để giáo viên thao tác làm mẫu/chữa bài).</li>
+      <li><b>✏️ Đổi tên:</b> Đổi lại tên máy học sinh ngay từ máy giáo viên.</li>
+      <li><b>📸 Chụp ảnh:</b> Lưu nhanh ảnh màn hình học sinh dạng PNG vào thư mục <code>Desktop\EduLab_Screenshots</code>.</li>
+    </ul>
+
+    <div class="mockup">
+      <div class="ui-window" style="min-width:620px;">
+        <div class="ui-titlebar"><span>Live View — Máy 01 (Nguyễn Văn A)</span><span>— □ ✕</span></div>
+        <div style="height:170px; background:#050814; display:flex; align-items:center; justify-content:center; color:#64748b; font-size:13px;">
+          🖥️ Hình ảnh màn hình Máy 01 sắc nét (hỗ trợ điều khiển chuột &amp; phím trực tiếp)
+        </div>
+        <div style="background:#181818; padding:8px 12px; border-top:1px solid #2c2c32; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="ui-btn">🔒 Khóa máy</span>
+            <span class="ui-btn glow">🖱️ Điều khiển: Bật</span>
+            <span class="ui-btn">📡 Chiếu cả lớp</span>
+            <span class="ui-btn">💬 Nhắn tin</span>
+            <span class="ui-btn">✏️ Đổi tên</span>
+            <span class="ui-btn">📤 Gửi file</span>
+            <span class="ui-btn">📸 Chụp ảnh</span>
+          </div>
+          <span class="ui-btn">Đóng</span>
+        </div>
+      </div>
+      <div class="mockup-caption">Hình 4: Cửa sổ Live View phóng to với thanh công cụ điều khiển &amp; hỗ trợ học sinh</div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="sec-broadcast">
+    <h2>6. Bước 5: Trình chiếu màn hình (Thay thế máy chiếu)</h2>
+    <ul>
+      <li><b>📺 Chiếu màn hình GV:</b> Bấm 1 lần để phát toàn bộ màn hình máy Giáo viên xuống màn hình tất cả máy học sinh đang kết nối (hiển thị toàn màn hình, khóa thao tác để học sinh tập trung nghe giảng). Bấm lần nữa (<b>⏹️ Dừng chiếu GV</b>) để trả lại màn hình bình thường cho học sinh.</li>
+      <li><b>📡 Chiếu máy đang chọn:</b> Tích chọn 1 máy học sinh làm bài tốt (hoặc bấm trong cửa sổ Live View), bấm <b>Chiếu máy đang chọn</b> để cả lớp cùng quan sát bài làm của bạn đó.</li>
+    </ul>
+  </section>
+
+  <!-- 7 -->
+  <section id="sec-files">
+    <h2>7. Bước 6: Gửi tin nhắn, Gửi bài tập, Nộp bài &amp; Thống kê</h2>
+    <ul>
+      <li><b>💬 Gửi tin nhắn:</b> Gửi thông báo xuống 1 máy đang chọn hoặc toàn bộ lớp. Trên máy học sinh hiện hộp thoại chữ lớn tự co giãn theo độ dài nội dung, kèm nút <b>Em đã hiểu ạ!</b>.</li>
+      <li><b>📤 Gửi file xuống máy:</b> Gửi đề bài / tệp thực hành xuống thư mục <code>Desktop\BaiTapNhanTuGiaoVien</code> của máy học sinh.</li>
+      <li><b>📤 Học sinh nộp bài (2 lựa chọn):</b> Học sinh có thể chọn nộp trực tiếp từ thư mục bài tập mặc định hoặc chọn từ 1 thư mục bất kỳ trên máy.</li>
+      <li><b>📥 Thu bài &amp; 📊 Thống kê nộp bài:</b> Giáo viên bấm <b>Thu bài học sinh</b> để thu đồng loạt, nhận thông báo toast mỗi khi có em nộp bài và xem danh sách máy nào nộp lúc nào trong tab <b>Thống kê nộp bài</b>.</li>
+    </ul>
+
+    <div class="mockup">
+      <div class="stu-grid">
+        <div class="stu-win">
+          <div style="font-size:12.5px; color:var(--blue); font-weight:600; margin-bottom:8px;">💬 Tin nhắn từ Giáo viên</div>
+          <div style="background:#121318; border:1px solid #2e2e34; border-radius:8px; padding:12px; font-size:13.5px; color:#fff;">
+            Các em lưu bài vào thư mục BaiTap trước khi hết giờ nhé!
+          </div>
+          <div style="text-align:right; margin-top:10px;">
+            <span class="ui-btn glow" style="display:inline-block; padding:6px 14px;">Em đã hiểu ạ!</span>
+          </div>
+        </div>
+        <div class="stu-win" style="border-color:#34343a;">
+          <div style="font-size:12.5px; color:var(--gold); font-weight:600; margin-bottom:8px;">📤 Chọn cách nộp bài (Học sinh)</div>
+          <p style="font-size:12px; color:var(--muted);">Em muốn nộp bài từ đâu?</p>
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+            <span class="ui-btn glow">📁 Nộp từ thư mục bài tập mặc định</span>
+            <span class="ui-btn">📂 Chọn tệp từ thư mục bất kỳ...</span>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-caption">Hình 5: Hộp thoại Tin nhắn Giáo viên &amp; Tùy chọn Nộp bài trên máy Học sinh</div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="sec-timer">
+    <h2>8. Bước 7: Bấm giờ làm bài kiểm tra &amp; Đồng hồ đếm ngược</h2>
+    <ol>
+      <li>Trên máy Giáo viên, bấm <b>⏱️ Bấm giờ kiểm tra</b>, nhập số phút làm bài (ví dụ <code>15</code> phút) và chọn có tự động khóa máy + thu bài khi hết giờ hay không.</li>
+      <li>Trên thanh trạng thái máy Giáo viên hiện đồng hồ đếm ngược kèm 2 nút <b>⏸️ Dừng / Tiếp tục</b> và <b>✖ Hủy</b>.</li>
+      <li>Đồng thời trên góc trên bên phải màn hình tất cả máy Học sinh sẽ hiện <b>khung đếm ngược bo tròn, chữ to rõ nét</b> tự động đổi màu theo thời gian còn lại.</li>
+    </ol>
+
+    <div class="mockup">
+      <div class="timer-row">
+        <div class="timer-pill">
+          <span style="font-size:18px;">⏱️</span>
+          <span style="font-size:12.5px; font-weight:600; color:#cbd5e1;">Còn lại</span>
+          <span class="timer-num">14:58</span>
+        </div>
+        <div class="timer-pill warn">
+          <span style="font-size:18px;">⏰</span>
+          <span style="font-size:12.5px; font-weight:600; color:#cbd5e1;">Sắp hết giờ</span>
+          <span class="timer-num">00:45</span>
+        </div>
+        <div class="timer-pill pause">
+          <span style="font-size:18px;">⏸️</span>
+          <span style="font-size:12.5px; font-weight:600; color:#cbd5e1;">Tạm dừng</span>
+          <span class="timer-num">08:32</span>
+        </div>
+      </div>
+      <div class="mockup-caption">Hình 6: 3 trạng thái khung đếm ngược bo tròn trên màn hình máy Học sinh</div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="sec-web">
+    <h2>9. Bước 8: Chặn trang web trên máy Học sinh</h2>
+    <p>Mở tab <b>🌐 Chặn trang web</b> để kiểm soát trình duyệt (Chrome, Edge, Cốc Cốc, Firefox, Brave, Opera) trên máy học sinh:</p>
+    <ul>
+      <li><b>Chế độ:</b> Tắt chặn web / Chặn theo <b>Danh sách đen</b> &amp; <b>Từ khóa</b> / Chỉ cho phép <b>Danh sách trắng</b> (ví dụ chỉ cho vào <code>olm.vn</code>, <code>violympic.vn</code>).</li>
+      <li><b>Phạm vi áp dụng:</b> Tích chọn áp dụng cho <b>Tất cả máy</b> hoặc <b>Chỉ các máy đang chọn</b>, rồi bấm <b>Áp dụng &amp; Gửi chính sách</b>.</li>
+    </ul>
+  </section>
+
+  <!-- 10 -->
+  <section id="sec-av">
+    <h2>10. Lưu ý về Antivirus, Tường lửa &amp; Build lại mã nguồn</h2>
+    <ul>
+      <li><b>Tường lửa Windows (Firewall):</b> Lần đầu chạy trên máy Giáo viên, nếu Windows Firewall hỏi quyền mạng LAN (Private/Public), hãy chọn <b>Allow access</b> để các máy học sinh kết nối vào cổng <code>45678 / 45679</code>.</li>
+      <li><b>Chứng chỉ ký số:</b> Có thể cài tệp <code>BuiMinhHai.cer</code> vào <i>Trusted Root Certification Authorities</i> trên máy tính để Windows nhận diện chữ ký số hợp lệ.</li>
+      <li><b>Phần mềm diệt virus (Kaspersky / Windows Defender):</b> Phiên bản v1.5 đã được tối ưu cơ chế kết nối thụ động để hạn chế tối đa nhận diện nhầm. Tuy nhiên trên một số máy cài bảo vệ quá nghiêm ngặt, bạn nên đưa thư mục chứa phần mềm vào danh sách loại trừ (<b>Exclusions / Trusted Zone</b>).</li>
+      <li><b>Tự biên dịch lại sau khi sửa code:</b> Chỉ cần chạy tệp <code>build.bat</code> ở thư mục gốc để tự động biên dịch cả 2 bản và ký số lại vào <code>dist\</code>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <b>Quản lý phòng máy v1.5</b> • Tác giả: <b>Bùi Minh Hải</b> • Lập trình bằng C# (.NET Framework WinForms)
+  </footer>
+</main>
+
+</body>
+</html>
