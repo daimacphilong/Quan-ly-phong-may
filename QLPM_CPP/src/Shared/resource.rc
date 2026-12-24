@@ -1,0 +1,33 @@
+#include <windows.h>
+
+101 ICON "5.ico"
+1 RT_MANIFEST "app.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,5,0,0
+PRODUCTVERSION  1,5,0,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          0x40004L
+FILETYPE        0x1L
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "042A04B0"
+        BEGIN
+            VALUE "CompanyName",      "Minh Hai"
+            VALUE "FileDescription",  "Quan ly phong may (Native Win32 C++)"
+            VALUE "FileVersion",      "1.5.0.0"
+            VALUE "InternalName",     "QuanLyPhongMay"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 Minh Hai"
+            VALUE "OriginalFilename", "QuanLyPhongMay.exe"
+            VALUE "ProductName",      "Quan ly phong may"
+            VALUE "ProductVersion",   "1.5"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x042A, 1200
+    END
+END
